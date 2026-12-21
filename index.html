@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Riborn – aplikacja</title>
+<meta name="description" content="Riborn Beauty – aplikacja dla właścicieli Darsonvala Pro Series i masażera EMS 7 w 1: zabiegi, stoper, rytuał i porady.">
+<meta name="theme-color" content="#F1F1F3">
+<link rel="icon" type="image/png" sizes="32x32" href="ikony/favicon-32.png">
+<link rel="apple-touch-icon" href="ikony/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Riborn">
+<style>
+html,body{margin:0;background:#E4E4E8}
+body{min-height:100vh;display:flex;align-items:center;justify-content:center}
+#app{width:390px;height:844px;border-radius:44px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.16);position:relative;margin:24px auto}
+@media (max-width:520px),(max-height:700px) and (max-width:900px){
+ html,body{background:#F1F1F3}
+ body{display:block}
+ #app{width:100vw;height:100vh;height:100dvh;margin:0;border-radius:0;box-shadow:none}
+ #app>div{width:100%!important;height:100%!important}
+}
+</style>
+</head>
+<body>
+<div id="app" role="application" aria-label="Aplikacja Riborn"></div>
+<noscript>Ta aplikacja wymaga włączonego JavaScriptu.</noscript>
+<script>
+const TPL="\n<helmet>\n<link rel=\"preconnect\" href=\"https://fonts.googleapis.com\">\n<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&amp;family=Montserrat:wght@300;400;500;600&amp;display=swap\">\n<style>\nbody{margin:0}\n*{font-variant-numeric:lining-nums;font-feature-settings:\"lnum\" 1}\n@keyframes rbLogo{from{opacity:0;transform:scale(1.08);filter:blur(12px)}to{opacity:1;transform:scale(1);filter:blur(0)}}\n@keyframes rbLine{from{width:0;opacity:0}to{width:48px;opacity:1}}\n@keyframes rbFade{from{opacity:0}to{opacity:1}}\n@keyframes rbRise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}\n@keyframes rbPageIn{from{opacity:0;transform:translateX(42px)}to{opacity:1;transform:translateX(0)}}\n@keyframes rbSwap{from{opacity:0;transform:translateY(14px);filter:blur(4px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}\n@keyframes rbSway{0%,100%{transform:translateY(0) rotateY(-14deg) rotateZ(-1deg)}50%{transform:translateY(-10px) rotateY(14deg) rotateZ(1deg)}}\n@keyframes rbShadow{0%,100%{transform:scaleX(1);opacity:.85}50%{transform:scaleX(.8);opacity:.55}}\n@keyframes rbSheen{0%,100%{background-position:110% 0}50%{background-position:-10% 0}}\n@keyframes rbSplashOut{to{opacity:0;filter:blur(10px);transform:scale(1.06)}}\n.rb-sway{animation:rbSway 8s ease-in-out infinite;transform-style:preserve-3d}\n.rb-shadow{animation:rbShadow 8s ease-in-out infinite}\n.rb-sheen{animation:rbSheen 8s ease-in-out infinite;background:linear-gradient(100deg,rgba(255,255,255,0) 38%,rgba(255,255,255,.6) 50%,rgba(255,255,255,0) 62%);background-size:260% 100%;-webkit-mask-size:contain;mask-size:contain;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center bottom;mask-position:center bottom}\n.rb-m-dars{-webkit-mask-image:url(assets/darsonval-grzybek.webp);mask-image:url(assets/darsonval-grzybek.webp)}\n.rb-m-ems{-webkit-mask-image:url(assets/masazer.webp);mask-image:url(assets/masazer.webp)}\n.rb-glow{filter:drop-shadow(0 0 3px #FFFFFF) drop-shadow(0 0 10px #FFFFFF) drop-shadow(0 0 22px rgba(255,255,255,.95)) drop-shadow(0 0 40px rgba(255,255,255,.7))}\n.rb-dev{-webkit-tap-highlight-color:transparent}.rb-dev:active .rb-zoom{transform:scale(1.02);transition-duration:.15s}\n.rb-zoom{transform-origin:50% 100%;transition:transform .7s cubic-bezier(.16,1,.3,1),filter .7s cubic-bezier(.16,1,.3,1)}\n.rb-dev:hover .rb-zoom,.rb-dev:focus-visible .rb-zoom{transform:scale(1.09);filter:drop-shadow(0 0 5px #FFFFFF) drop-shadow(0 0 16px #FFFFFF) drop-shadow(0 0 32px #FFFFFF) drop-shadow(0 0 60px rgba(255,255,255,.95))}\n.rb-dev:focus-visible,.rb-tap:focus-visible{outline:2px solid #1A1615;outline-offset:4px;border-radius:24px}\n.rb-scroll{scrollbar-width:none}.rb-scroll::-webkit-scrollbar{display:none}\n.rb-tap{-webkit-tap-highlight-color:transparent;transition:transform .45s cubic-bezier(.16,1,.3,1)}.rb-tap:active{transform:scale(.94);transition-duration:.12s}\n.rb-hl-ring{transition:background .5s ease,padding .5s cubic-bezier(.16,1,.3,1)}\n.rb-day{transition:background .4s ease,color .4s ease,border-color .4s ease,transform .4s cubic-bezier(.16,1,.3,1)}\n.rb-back:hover{background:#FFFFFF!important}\n@keyframes rbElSwap{0%{opacity:0;transform:translateY(-14px);filter:blur(3px)}5%,22%{opacity:1;transform:translateY(0);filter:blur(0)}27%,100%{opacity:0;transform:translateY(-14px);filter:blur(3px)}}\n@keyframes rbTxtSwap{0%{opacity:0;transform:translateY(8px)}5%,22%{opacity:1;transform:translateY(0)}27%,100%{opacity:0;transform:translateY(-8px)}}\n@keyframes rbDot{0%{width:6px;background:rgba(26,22,21,.18)}5%,22%{width:18px;background:#1A1615}27%,100%{width:6px;background:rgba(26,22,21,.18)}}\n@keyframes rbTxtSwap5{0%{opacity:0;transform:translateY(8px)}4%,18%{opacity:1;transform:translateY(0)}22%,100%{opacity:0;transform:translateY(-8px)}}\n@keyframes rbDot5{0%{width:6px;background:rgba(26,22,21,.18)}4%,18%{width:18px;background:#1A1615}22%,100%{width:6px;background:rgba(26,22,21,.18)}}\n.rb-eltxt5{position:absolute;left:0;top:0;white-space:nowrap;opacity:0;animation:rbTxtSwap5 15s cubic-bezier(.16,1,.3,1) infinite}\n.rb-dot5{display:block;height:6px;width:6px;border-radius:3px;animation:rbDot5 15s cubic-bezier(.16,1,.3,1) infinite}\n@keyframes rbFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}\n@keyframes rbPop{from{opacity:0;transform:translateY(18px) scale(.92)}to{opacity:1;transform:translateY(0) scale(1)}}\n@keyframes rbOverlayIn{from{opacity:0;transform:scale(1.04)}to{opacity:1;transform:scale(1)}}\n@keyframes rbCheck{from{stroke-dashoffset:60}to{stroke-dashoffset:0}}\n.rb-hover{animation:rbHover 4s ease-in-out infinite}\n@keyframes rbHover{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}\n@keyframes rbPulse{0%,100%{transform:scale(1);opacity:.5}50%{transform:scale(1.06);opacity:.9}}\n.rb-el{position:absolute;inset:0;width:100%;height:100%;opacity:0;animation:rbElSwap 12s cubic-bezier(.16,1,.3,1) infinite}\n.rb-eltxt{position:absolute;left:0;top:0;white-space:nowrap;opacity:0;animation:rbTxtSwap 12s cubic-bezier(.16,1,.3,1) infinite}\n.rb-dot{display:block;height:6px;width:6px;border-radius:3px;animation:rbDot 12s cubic-bezier(.16,1,.3,1) infinite}\n.rb-float{animation:rbFloat 6s ease-in-out infinite}\n.rb-pill{transition:background .45s ease,color .45s ease,transform .45s cubic-bezier(.16,1,.3,1)}.rb-pill:active{transform:scale(.95)}\n.rb-ring{transition:stroke-dashoffset .3s linear}\n.rb-cta{transition:transform .5s cubic-bezier(.16,1,.3,1),box-shadow .5s ease}.rb-cta:hover{transform:translateY(-2px);box-shadow:0 18px 40px rgba(20,22,30,.28)!important}.rb-cta:active{transform:scale(.96)}\n@media (prefers-reduced-motion: reduce){.rb-eltxt5,.rb-dot5{animation:none!important}.rb-eltxt5.rb-first{opacity:1}.rb-hover,.rb-el,.rb-eltxt,.rb-dot,.rb-float{animation:none!important}.rb-el.rb-first,.rb-eltxt.rb-first{opacity:1}}\n@media (prefers-reduced-motion: reduce){.rb-sway,.rb-shadow,.rb-sheen,.rb-anim{animation:none!important}.rb-zoom,.rb-tap,.rb-day,.rb-hl-ring{transition:none}}\n</style>\n</helmet>\n<div style=\"width: 390px; height: 844px; box-sizing: border-box; background: linear-gradient(180deg, #F1F1F3 0%, #EAEAED 40%, #DFE0E4 100%); font-family: Montserrat, system-ui, sans-serif; color: #1A1615; position: relative; overflow: hidden\">\n\n<sc-if value=\"{{ showSplash }}\" hint-placeholder-val=\"{{ false }}\">\n<div style=\"position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; background: #F1F1F3; animation: {{ splashOut }}\">\n<img class=\"rb-anim\" src=\"assets/riborn-logo.webp\" alt=\"Riborn\" style=\"display: block; width: 232px; height: auto; animation: rbLogo 1.8s cubic-bezier(.16,1,.3,1) both\">\n<div class=\"rb-anim\" style=\"height: 1px; width: 48px; background: #B07A60; animation: rbLine 1s ease .9s both\"></div>\n<div class=\"rb-anim\" style=\"font-size: 11px; font-weight: 500; letter-spacing: .42em; padding-left: .42em; color: #6E6662; animation: rbFade 1s ease 1.4s both\">BEAUTY</div>\n</div>\n</sc-if>\n\n<sc-if value=\"{{ showHome }}\" hint-placeholder-val=\"{{ true }}\">\n<div style=\"position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; padding: 60px 24px 44px; box-sizing: border-box\">\n\n<button type=\"button\" class=\"rb-anim\" onClick=\"{{ replay }}\" aria-label=\"Riborn \u2013 odtw\u00f3rz intro\" style=\"background: none; border: 0; padding: 4px 8px; cursor: pointer; animation: rbFade .9s ease both\">\n<img src=\"assets/riborn-logo.webp\" alt=\"Riborn\" style=\"display: block; width: 176px; height: auto\">\n</button>\n\n<div class=\"rb-anim\" style=\"display: flex; flex-direction: column; align-items: center; gap: 12px; margin-top: 30px; text-align: center; animation: rbRise .9s cubic-bezier(.16,1,.3,1) .15s both\">\n<div style=\"height: 1px; width: 32px; background: #B07A60\"></div>\n<h1 style=\"margin: 0; font-family: 'Cormorant Garamond', 'Times New Roman', serif; font-weight: 500; font-size: 36px; line-height: 1.05; letter-spacing: -.01em; color: #1A1615\">Wybierz swoje<br><i>urz\u0105dzenie</i></h1>\n<p style=\"margin: 0; max-width: 300px; font-size: 13px; line-height: 1.55; color: #6E6662; text-wrap: balance\">Wska\u017c urz\u0105dzenie, kt\u00f3re masz w domu \u2013 poka\u017cemy Ci instrukcj\u0119, rytua\u0142y piel\u0119gnacji i porady.</p>\n</div>\n\n<div style=\"display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 16px; width: 100%; margin-top: 18px; flex-grow: 1; align-items: end\">\n<sc-for list=\"{{ devices }}\" as=\"d\" hint-placeholder-count=\"2\">\n<button type=\"button\" class=\"rb-dev rb-anim\" onClick=\"{{ d.pick }}\" aria-label=\"{{ d.label }}\" style=\"all: unset; box-sizing: border-box; cursor: pointer; display: flex; flex-direction: column; align-items: center; animation: rbRise 1s cubic-bezier(.16,1,.3,1) {{ d.enter }} both\">\n<div style=\"position: relative; width: 100%; height: 368px; display: flex; align-items: flex-end; justify-content: center; perspective: 700px\">\n<div class=\"rb-shadow\" style=\"position: absolute; left: 50%; bottom: 4px; width: 72px; height: 12px; margin-left: -36px; border-radius: 50%; background: radial-gradient(closest-side, rgba(30,32,40,.2), rgba(30,32,40,0)); animation-delay: {{ d.delay }}\"></div>\n<div class=\"rb-zoom rb-glow\">\n<div class=\"rb-sway\" style=\"position: relative; height: {{ d.h }}px; margin-bottom: 10px; animation-delay: {{ d.delay }}\">\n<img src=\"{{ d.img }}\" alt=\"{{ d.alt }}\" style=\"display: block; height: 100%; width: auto\">\n<div class=\"rb-sheen {{ d.maskClass }}\" style=\"position: absolute; inset: 0; pointer-events: none; animation-delay: {{ d.delay }}\"></div>\n</div>\n</div>\n</div>\n<div style=\"display: flex; flex-direction: column; align-items: center; gap: 4px; margin-top: 14px; text-align: center\">\n<span style=\"font-size: 15px; font-weight: 600; color: #1A1615\">{{ d.name }}</span>\n<span style=\"font-size: 12px; color: #6E6662\">{{ d.sub }}</span>\n</div>\n</button>\n</sc-for>\n</div>\n\n</div>\n</sc-if>\n\n<sc-if value=\"{{ showDars }}\" hint-placeholder-val=\"{{ false }}\">\n<div class=\"rb-scroll rb-anim\" style=\"position: absolute; inset: 0; overflow-y: auto; animation: rbPageIn .65s cubic-bezier(.16,1,.3,1) both\">\n<div style=\"padding: 50px 22px 128px\">\n\n<div style=\"display: flex; justify-content: space-between; align-items: flex-start; gap: 12px\">\n<div style=\"display: flex; flex-direction: column; align-items: flex-start; gap: 22px; padding-top: 2px\">\n<button type=\"button\" class=\"rb-tap rb-back\" onClick=\"{{ goHome }}\" aria-label=\"Wr\u00f3\u0107 do wyboru urz\u0105dzenia\" style=\"width: 44px; height: 44px; border-radius: 50%; border: 0; background: rgba(255,255,255,.7); box-shadow: 0 6px 18px rgba(20,22,30,.08); display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0\">\n<svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#1A1615\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M15 5l-7 7 7 7\"/></svg>\n</button>\n<div class=\"rb-anim\" style=\"animation: rbRise .8s cubic-bezier(.16,1,.3,1) .1s both\">\n<div style=\"font-size: 10px; font-weight: 600; letter-spacing: .3em; color: #8A8C94\">RIBORN BEAUTY</div>\n<h1 style=\"margin: 10px 0 0; font-family: 'Cormorant Garamond', 'Times New Roman', serif; font-weight: 500; font-size: 46px; line-height: .95; letter-spacing: -.01em; color: #1A1615\">Darsonval<br><i>Pro Series</i></h1>\n</div>\n<div class=\"rb-anim\" style=\"display: flex; flex-direction: column; gap: 8px; animation: rbRise .8s cubic-bezier(.16,1,.3,1) .2s both\">\n<span style=\"font-size: 10px; font-weight: 600; letter-spacing: .24em; color: #8A8C94\">ELEKTRODA</span>\n<span style=\"position: relative; display: block; height: 22px; width: 160px; font-size: 16px; font-weight: 600; color: #1A1615\">\n<span class=\"rb-eltxt rb-first\" style=\"animation-delay: 0s\">Grzybek</span>\n<span class=\"rb-eltxt\" style=\"animation-delay: -9s\">\u0141ezka</span>\n<span class=\"rb-eltxt\" style=\"animation-delay: -6s\">Punktowa</span>\n<span class=\"rb-eltxt\" style=\"animation-delay: -3s\">Grzebie\u0144</span>\n</span>\n<span style=\"display: flex; gap: 5px; align-items: center\">\n<span class=\"rb-dot\" style=\"animation-delay: 0s\"></span><span class=\"rb-dot\" style=\"animation-delay: -9s\"></span><span class=\"rb-dot\" style=\"animation-delay: -6s\"></span><span class=\"rb-dot\" style=\"animation-delay: -3s\"></span>\n</span>\n</div>\n</div>\n<div class=\"rb-anim\" style=\"position: relative; flex: none; width: 120px; height: 262px; display: flex; justify-content: center; animation: rbFade 1s ease .2s both\">\n<div style=\"position: absolute; left: 50%; bottom: -6px; width: 64px; height: 10px; margin-left: -32px; border-radius: 50%; background: radial-gradient(closest-side, rgba(30,32,40,.2), rgba(30,32,40,0))\"></div>\n<div class=\"rb-float rb-glow\" style=\"position: relative; height: 262px; width: 42px\">\n<img class=\"rb-el rb-first\" src=\"assets/dz-grzybek.webp\" alt=\"\" style=\"animation-delay: 0s\">\n<img class=\"rb-el\" src=\"assets/dz-lezka.webp\" alt=\"\" style=\"animation-delay: -9s\">\n<img class=\"rb-el\" src=\"assets/dz-punktowa.webp\" alt=\"\" style=\"animation-delay: -6s\">\n<img class=\"rb-el\" src=\"assets/dz-grzebien.webp\" alt=\"\" style=\"animation-delay: -3s\">\n<img src=\"assets/dz-handle.webp\" alt=\"Darsonval Riborn Pro Series z wymiennymi elektrodami\" style=\"position: absolute; inset: 0; width: 100%; height: 100%\">\n</div>\n</div>\n</div>\n\n<div class=\"rb-scroll rb-anim\" style=\"display: flex; gap: 8px; margin: 30px -22px 0; padding: 0 22px 4px; overflow-x: auto; animation: rbRise .8s cubic-bezier(.16,1,.3,1) .28s both\">\n<sc-for list=\"{{ dtabs }}\" as=\"t\" hint-placeholder-count=\"5\">\n<button type=\"button\" class=\"rb-pill\" onClick=\"{{ t.pick }}\" aria-pressed=\"{{ t.pressed }}\" style=\"all: unset; box-sizing: border-box; flex: none; cursor: pointer; padding: 11px 18px; border-radius: 999px; font-size: 13px; font-weight: 600; background: {{ t.bg }}; color: {{ t.color }}; box-shadow: {{ t.shadow }}\">{{ t.label }}</button>\n</sc-for>\n</div>\n\n<sc-if value=\"{{ zabiegTab }}\" hint-placeholder-val=\"{{ true }}\">\n<section class=\"rb-anim\" style=\"margin-top: 24px; animation: rbSwap .6s cubic-bezier(.16,1,.3,1) both\">\n\n<sc-if value=\"{{ hasLast }}\" hint-placeholder-val=\"{{ false }}\">\n<div style=\"display: flex; gap: 14px; align-items: center; padding: 16px 18px; border-radius: 22px; background: #1A1615; color: #FFFFFF; margin-bottom: 14px\">\n<span style=\"flex: none; width: 38px; height: 38px; border-radius: 50%; background: rgba(255,255,255,.12); display: flex; align-items: center; justify-content: center\">\n<svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"1.8\" stroke-linecap=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"8.5\"/><path d=\"M12 7.5V12l3 2\"/></svg>\n</span>\n<span style=\"display: flex; flex-direction: column; gap: 2px\">\n<span style=\"font-size: 12px; color: rgba(255,255,255,.6)\">{{ lastLabel }}</span>\n<span style=\"font-size: 14px; font-weight: 600\">{{ nextShort }}</span>\n</span>\n</div>\n</sc-if>\n\n<h2 style=\"margin: 6px 4px 4px; font-family: 'Cormorant Garamond', 'Times New Roman', serif; font-weight: 500; font-size: 30px; line-height: 1.1\">Wykonaj sw\u00f3j zabieg</h2>\n<p style=\"margin: 0 4px 16px; font-size: 13px; line-height: 1.55; color: #6E6662\">Przeczytaj przygotowanie, wybierz elektrod\u0119 i czas \u2013 i rozpocznij zabieg.</p>\n\n<div style=\"padding: 6px 18px; border-radius: 24px; background: #FFFFFF; box-shadow: 0 12px 34px rgba(20,22,30,.06)\">\n<sc-for list=\"{{ prep }}\" as=\"c\" hint-placeholder-count=\"4\">\n<div style=\"display: flex; gap: 14px; align-items: flex-start; padding: 14px 0; border-top: {{ c.border }}\">\n<span style=\"flex: none; width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600; background: #F1F1F3; color: #1A1615\">{{ c.n }}</span>\n<span style=\"display: flex; flex-direction: column; gap: 3px; padding-top: 4px\">\n<span style=\"font-size: 14px; font-weight: 600; color: #1A1615\">{{ c.title }}</span>\n<span style=\"font-size: 12.5px; line-height: 1.5; color: #6E6662\">{{ c.text }}</span>\n</span>\n</div>\n</sc-for>\n</div>\n\n<div style=\"font-size: 10px; font-weight: 600; letter-spacing: .24em; color: #8A8C94; margin: 26px 4px 10px\">WYBIERZ ELEKTROD\u0118</div>\n<div style=\"display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px\">\n<sc-for list=\"{{ elChoices }}\" as=\"e\" hint-placeholder-count=\"4\">\n<button type=\"button\" class=\"rb-tap\" onClick=\"{{ e.pick }}\" aria-pressed=\"{{ e.pressed }}\" aria-label=\"{{ e.name }}\" style=\"all: unset; box-sizing: border-box; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 12px 4px 10px; border-radius: 20px; background: #FFFFFF; box-shadow: 0 10px 26px rgba(20,22,30,.05); outline: 2px solid {{ e.ring }}; outline-offset: -2px; transition: outline-color .4s ease\">\n<span style=\"height: 70px; display: flex; align-items: center\"><img src=\"{{ e.img }}\" alt=\"\" style=\"display: block; height: {{ e.h }}px; width: auto\"></span>\n<span style=\"font-size: 11.5px; font-weight: {{ e.weight }}; color: #1A1615\">{{ e.name }}</span>\n</button>\n</sc-for>\n</div>\n<p style=\"margin: 10px 6px 0; font-size: 12px; line-height: 1.5; color: #6E6662\">{{ elHint }}</p>\n\n<div style=\"font-size: 10px; font-weight: 600; letter-spacing: .24em; color: #8A8C94; margin: 26px 4px 10px\">CZAS ZABIEGU</div>\n<div style=\"display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; padding: 5px; border-radius: 999px; background: rgba(255,255,255,.7)\">\n<sc-for list=\"{{ durations }}\" as=\"m\" hint-placeholder-count=\"3\">\n<button type=\"button\" class=\"rb-pill\" onClick=\"{{ m.pick }}\" aria-pressed=\"{{ m.pressed }}\" style=\"all: unset; box-sizing: border-box; cursor: pointer; text-align: center; padding: 11px 0; border-radius: 999px; font-size: 13px; font-weight: 600; background: {{ m.bg }}; color: {{ m.color }}\">{{ m.label }}</button>\n</sc-for>\n</div>\n<p style=\"margin: 10px 6px 0; font-size: 11.5px; line-height: 1.5; color: #8A8C94\">Zacznij od kr\u00f3tszej sesji i niskiej intensywno\u015bci. Czas dopasuj do zalece\u0144 z instrukcji urz\u0105dzenia.</p>\n</section>\n</sc-if>\n\n<sc-for list=\"{{ darsSections }}\" as=\"s\" hint-placeholder-count=\"1\">\n<sc-if value=\"{{ s.active }}\" hint-placeholder-val=\"{{ true }}\">\n<section class=\"rb-anim\" style=\"width: 100%; margin-top: 26px; animation: rbSwap .6s cubic-bezier(.16,1,.3,1) both\">\n<div style=\"display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; margin-bottom: 16px\">\n<div style=\"height: 1px; width: 28px; background: #B07A60\"></div>\n<h2 style=\"margin: 6px 0 0; font-family: 'Cormorant Garamond', 'Times New Roman', serif; font-weight: 500; font-size: 28px; line-height: 1.1; color: #1A1615\">{{ s.title }}</h2>\n<p style=\"margin: 0; max-width: 300px; font-size: 13px; line-height: 1.55; color: #6E6662; text-wrap: balance\">{{ s.intro }}</p>\n</div>\n\n<sc-if value=\"{{ s.tracker }}\" hint-placeholder-val=\"{{ false }}\">\n<div style=\"padding: 18px; border-radius: 24px; background: #FFFFFF; box-shadow: 0 12px 34px rgba(20,22,30,.06); margin-bottom: 14px\">\n<div style=\"display: flex; justify-content: space-between; align-items: baseline\">\n<span style=\"font-size: 13px; font-weight: 600\">Twoje zabiegi</span>\n<span style=\"font-size: 12px; color: #6E6662\"><b style=\"color: #1A1615; font-weight: 600\">{{ doneCount }}</b> / 21</span>\n</div>\n<div style=\"height: 4px; border-radius: 4px; background: #ECECEF; margin: 10px 0 16px; overflow: hidden\">\n<div style=\"height: 100%; width: {{ donePct }}%; border-radius: 4px; background: linear-gradient(90deg, #1A1615, #5A5C66); transition: width .6s cubic-bezier(.16,1,.3,1)\"></div>\n</div>\n<div style=\"display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px\">\n<sc-for list=\"{{ days }}\" as=\"dy\" hint-placeholder-count=\"21\">\n<button type=\"button\" class=\"rb-tap rb-day\" onClick=\"{{ dy.toggle }}\" aria-label=\"{{ dy.label }}\" aria-pressed=\"{{ dy.pressed }}\" style=\"all: unset; box-sizing: border-box; cursor: pointer; aspect-ratio: 1; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; background: {{ dy.bg }}; color: {{ dy.color }}; border: 1px solid {{ dy.border }}; box-shadow: {{ dy.sel }}\">{{ dy.n }}</button>\n</sc-for>\n</div>\n<div style=\"display: flex; justify-content: space-between; margin-top: 12px; font-size: 10px; letter-spacing: .14em; color: #8A8C94\"><span>TYDZIE\u0143 1</span><span>TYDZIE\u0143 2</span><span>TYDZIE\u0143 3</span></div>\n<sc-if value=\"{{ selHas }}\" hint-placeholder-val=\"{{ false }}\">\n<div class=\"rb-anim\" style=\"display: flex; gap: 16px; align-items: center; margin-top: 16px; padding: 14px 16px; border-radius: 20px; background: #F4F4F6; animation: rbSwap .5s cubic-bezier(.16,1,.3,1) both\">\n<span style=\"flex: none; width: 54px; height: 74px; display: flex; align-items: center; justify-content: center; border-radius: 16px; background: #FFFFFF\"><img src=\"{{ selImg }}\" alt=\"\" style=\"display: block; height: 60px; width: auto\"></span>\n<span style=\"display: flex; flex-direction: column; gap: 4px; min-width: 0\">\n<span style=\"font-size: 10px; font-weight: 600; letter-spacing: .2em; color: #8A8C94\">{{ selHead }}</span>\n<span style=\"font-size: 15px; font-weight: 600; color: #1A1615\">Elektroda: {{ selEl }}</span>\n<span style=\"font-size: 13px; color: #6E6662\">Czas zabiegu: <b style=\"color: #1A1615\">{{ selTime }}</b></span>\n</span>\n</div>\n</sc-if>\n<sc-if value=\"{{ selEmpty }}\" hint-placeholder-val=\"{{ false }}\">\n<div class=\"rb-anim\" style=\"display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 16px; padding: 14px 16px; border-radius: 20px; background: #F4F4F6; animation: rbSwap .5s cubic-bezier(.16,1,.3,1) both\">\n<span style=\"display: flex; flex-direction: column; gap: 3px\">\n<span style=\"font-size: 10px; font-weight: 600; letter-spacing: .2em; color: #8A8C94\">{{ selHead }}</span>\n<span style=\"font-size: 13px; color: #6E6662\">Jeszcze bez zabiegu.</span>\n</span>\n<button type=\"button\" class=\"rb-pill\" onClick=\"{{ goZabieg }}\" style=\"all: unset; box-sizing: border-box; cursor: pointer; flex: none; padding: 10px 16px; border-radius: 999px; font-size: 12px; font-weight: 600; background: #1A1615; color: #FFFFFF\">Rozpocznij</button>\n</div>\n</sc-if>\n<sc-if value=\"{{ selNone }}\" hint-placeholder-val=\"{{ true }}\">\n<p style=\"margin: 14px 0 0; font-size: 12px; color: #8A8C94; text-align: center\">Kliknij dzie\u0144, \u017ceby zobaczy\u0107 szczeg\u00f3\u0142y zabiegu.</p>\n</sc-if>\n</div>\n</sc-if>\n\n<sc-for list=\"{{ s.blocks }}\" as=\"b\" hint-placeholder-count=\"1\">\n<div style=\"margin-bottom: 14px\">\n<sc-if value=\"{{ b.hasTitle }}\" hint-placeholder-val=\"{{ false }}\">\n<div style=\"font-size: 10px; font-weight: 600; letter-spacing: .24em; color: #8A8C94; margin: 6px 4px 10px\">{{ b.title }}</div>\n</sc-if>\n\n<sc-if value=\"{{ b.isList }}\" hint-placeholder-val=\"{{ true }}\">\n<div style=\"padding: 6px 18px; border-radius: 24px; background: #FFFFFF; box-shadow: 0 12px 34px rgba(20,22,30,.06)\">\n<sc-for list=\"{{ b.items }}\" as=\"it\" hint-placeholder-count=\"3\">\n<div style=\"display: flex; gap: 14px; align-items: flex-start; padding: 14px 0; border-top: {{ it.border }}\">\n<span style=\"flex: none; min-width: 34px; height: 34px; padding: 0 8px; box-sizing: border-box; border-radius: 17px; display: flex; align-items: center; justify-content: center; font-size: {{ it.badgeSize }}px; font-weight: 600; letter-spacing: .02em; background: {{ it.badgeBg }}; color: {{ it.badgeColor }}\">{{ it.badge }}</span>\n<span style=\"display: flex; flex-direction: column; gap: 3px; padding-top: 1px\">\n<span style=\"font-size: 14px; font-weight: 600; color: #1A1615\">{{ it.title }}</span>\n<span style=\"font-size: 12.5px; line-height: 1.5; color: #6E6662\">{{ it.text }}</span>\n</span>\n</div>\n</sc-for>\n</div>\n</sc-if>\n\n<sc-if value=\"{{ b.isGrid }}\" hint-placeholder-val=\"{{ false }}\">\n<div style=\"display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px\">\n<sc-for list=\"{{ b.items }}\" as=\"it\" hint-placeholder-count=\"4\">\n<div style=\"grid-column: span {{ it.span }}; display: flex; flex-direction: column; align-items: center; padding: 16px 14px 18px; border-radius: 24px; background: #FFFFFF; box-shadow: 0 12px 34px rgba(20,22,30,.06); text-align: center\">\n<div style=\"height: 150px; display: flex; align-items: center; justify-content: center\">\n<img src=\"{{ it.img }}\" alt=\"{{ it.title }}\" style=\"display: block; height: {{ it.imgH }}px; width: auto; filter: drop-shadow(0 8px 14px rgba(180,110,70,.18))\">\n</div>\n<span style=\"margin-top: 12px; font-size: 14px; font-weight: 600; color: #1A1615\">{{ it.title }}</span>\n<span style=\"margin-top: 4px; font-size: 12px; line-height: 1.45; color: #6E6662\">{{ it.text }}</span>\n</div>\n</sc-for>\n</div>\n</sc-if>\n</div>\n</sc-for>\n\n<sc-if value=\"{{ s.hasNote }}\" hint-placeholder-val=\"{{ false }}\">\n<p style=\"margin: 4px 8px 0; font-size: 11.5px; line-height: 1.5; color: #8A8C94; text-align: center\">{{ s.note }}</p>\n</sc-if>\n</section>\n</sc-if>\n</sc-for>\n\n</div>\n</div>\n</sc-if>\n\n<sc-if value=\"{{ showEmsPage }}\" hint-placeholder-val=\"{{ false }}\">\n<div class=\"rb-scroll rb-anim\" style=\"position: absolute; inset: 0; overflow-y: auto; animation: rbPageIn .65s cubic-bezier(.16,1,.3,1) both\">\n<div style=\"padding: 50px 22px 128px\">\n\n<div style=\"display: flex; justify-content: space-between; align-items: flex-start; gap: 12px\">\n<div style=\"display: flex; flex-direction: column; align-items: flex-start; gap: 22px; padding-top: 2px\">\n<button type=\"button\" class=\"rb-tap rb-back\" onClick=\"{{ goHome }}\" aria-label=\"Wr\u00f3\u0107 do wyboru urz\u0105dzenia\" style=\"width: 44px; height: 44px; border-radius: 50%; border: 0; background: rgba(255,255,255,.7); box-shadow: 0 6px 18px rgba(20,22,30,.08); display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0\">\n<svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#1A1615\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M15 5l-7 7 7 7\"/></svg>\n</button>\n<div class=\"rb-anim\" style=\"animation: rbRise .8s cubic-bezier(.16,1,.3,1) .1s both\">\n<div style=\"font-size: 10px; font-weight: 600; letter-spacing: .3em; color: #8A8C94\">RIBORN BEAUTY</div>\n<h1 style=\"margin: 10px 0 0; font-family: 'Cormorant Garamond', 'Times New Roman', serif; font-weight: 500; font-size: 46px; line-height: .95; letter-spacing: -.01em; color: #1A1615\">Masa\u017cer<br>EMS <i>7 w 1</i></h1>\n</div>\n<div class=\"rb-anim\" style=\"display: flex; flex-direction: column; gap: 8px; animation: rbRise .8s cubic-bezier(.16,1,.3,1) .2s both\">\n<span style=\"font-size: 10px; font-weight: 600; letter-spacing: .24em; color: #8A8C94\">TRYB</span>\n<span style=\"position: relative; display: block; height: 22px; width: 160px; font-size: 16px; font-weight: 600; color: #1A1615\">\n<span class=\"rb-eltxt5 rb-first\" style=\"animation-delay: 0s\">Clean</span>\n<span class=\"rb-eltxt5\" style=\"animation-delay: -12s\">Moisturizing</span>\n<span class=\"rb-eltxt5\" style=\"animation-delay: -9s\">EMS Lifting</span>\n<span class=\"rb-eltxt5\" style=\"animation-delay: -6s\">Cool</span>\n<span class=\"rb-eltxt5\" style=\"animation-delay: -3s\">Col Synthesis</span>\n</span>\n<span style=\"display: flex; gap: 5px; align-items: center\">\n<span class=\"rb-dot5\" style=\"animation-delay: 0s\"></span><span class=\"rb-dot5\" style=\"animation-delay: -12s\"></span><span class=\"rb-dot5\" style=\"animation-delay: -9s\"></span><span class=\"rb-dot5\" style=\"animation-delay: -6s\"></span><span class=\"rb-dot5\" style=\"animation-delay: -3s\"></span>\n</span>\n</div>\n</div>\n<div class=\"rb-anim\" style=\"position: relative; flex: none; width: 120px; height: 262px; display: flex; justify-content: center; animation: rbFade 1s ease .2s both\">\n<div style=\"position: absolute; left: 50%; bottom: -6px; width: 64px; height: 10px; margin-left: -32px; border-radius: 50%; background: radial-gradient(closest-side, rgba(30,32,40,.2), rgba(30,32,40,0))\"></div>\n<div class=\"rb-float rb-glow\" style=\"position: relative; height: 246px; width: 79px; margin-top: 10px\">\n<img src=\"assets/masazer.webp\" alt=\"Masa\u017cer do twarzy EMS 7w1 Riborn\" style=\"position: absolute; inset: 0; width: 100%; height: 100%\">\n</div>\n</div>\n</div>\n\n<div class=\"rb-scroll rb-anim\" style=\"display: flex; gap: 8px; margin: 30px -22px 0; padding: 0 22px 4px; overflow-x: auto; animation: rbRise .8s cubic-bezier(.16,1,.3,1) .28s both\">\n<sc-for list=\"{{ emsTabs }}\" as=\"t\" hint-placeholder-count=\"6\">\n<button type=\"button\" class=\"rb-pill\" onClick=\"{{ t.pick }}\" aria-pressed=\"{{ t.pressed }}\" style=\"all: unset; box-sizing: border-box; flex: none; cursor: pointer; padding: 11px 18px; border-radius: 999px; font-size: 13px; font-weight: 600; background: {{ t.bg }}; color: {{ t.color }}; box-shadow: {{ t.shadow }}\">{{ t.label }}</button>\n</sc-for>\n</div>\n\n<sc-if value=\"{{ emsZabiegTab }}\" hint-placeholder-val=\"{{ true }}\">\n<section class=\"rb-anim\" style=\"margin-top: 24px; animation: rbSwap .6s cubic-bezier(.16,1,.3,1) both\">\n\n<sc-if value=\"{{ hasLastEms }}\" hint-placeholder-val=\"{{ false }}\">\n<div style=\"display: flex; gap: 14px; align-items: center; padding: 16px 18px; border-radius: 22px; background: #1A1615; color: #FFFFFF; margin-bottom: 14px\">\n<span style=\"flex: none; width: 38px; height: 38px; border-radius: 50%; background: rgba(255,255,255,.12); display: flex; align-items: center; justify-content: center\">\n<svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"1.8\" stroke-linecap=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"8.5\"/><path d=\"M12 7.5V12l3 2\"/></svg>\n</span>\n<span style=\"display: flex; flex-direction: column; gap: 2px\">\n<span style=\"font-size: 12px; color: rgba(255,255,255,.6)\">{{ lastLabelEms }}</span>\n<span style=\"font-size: 14px; font-weight: 600\">{{ nextShortEms }}</span>\n</span>\n</div>\n</sc-if>\n\n<h2 style=\"margin: 6px 4px 4px; font-family: 'Cormorant Garamond', 'Times New Roman', serif; font-weight: 500; font-size: 30px; line-height: 1.1\">Wykonaj sw\u00f3j zabieg</h2>\n<p style=\"margin: 0 4px 16px; font-size: 13px; line-height: 1.55; color: #6E6662\">Przeczytaj przygotowanie, wybierz tryb i czas \u2013 i rozpocznij zabieg.</p>\n\n<div style=\"padding: 6px 18px; border-radius: 24px; background: #FFFFFF; box-shadow: 0 12px 34px rgba(20,22,30,.06)\">\n<sc-for list=\"{{ emsPrep }}\" as=\"c\" hint-placeholder-count=\"4\">\n<div style=\"display: flex; gap: 14px; align-items: flex-start; padding: 14px 0; border-top: {{ c.border }}\">\n<span style=\"flex: none; width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600; background: #F1F1F3; color: #1A1615\">{{ c.n }}</span>\n<span style=\"display: flex; flex-direction: column; gap: 3px; padding-top: 4px\">\n<span style=\"font-size: 14px; font-weight: 600; color: #1A1615\">{{ c.title }}</span>\n<span style=\"font-size: 12.5px; line-height: 1.5; color: #6E6662\">{{ c.text }}</span>\n</span>\n</div>\n</sc-for>\n</div>\n\n<div style=\"font-size: 10px; font-weight: 600; letter-spacing: .24em; color: #8A8C94; margin: 26px 4px 10px\">WYBIERZ TRYB</div>\n<div style=\"display: flex; flex-wrap: wrap; gap: 8px\">\n<sc-for list=\"{{ modeChoices }}\" as=\"mo\" hint-placeholder-count=\"5\">\n<button type=\"button\" class=\"rb-pill\" onClick=\"{{ mo.pick }}\" aria-pressed=\"{{ mo.pressed }}\" style=\"all: unset; box-sizing: border-box; cursor: pointer; display: flex; align-items: center; gap: 8px; padding: 10px 16px 10px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; letter-spacing: .04em; background: {{ mo.bg }}; color: {{ mo.color }}; box-shadow: 0 8px 20px rgba(20,22,30,.05)\">\n<span style=\"width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 10px; background: {{ mo.numBg }}; color: {{ mo.numColor }}\">{{ mo.num }}</span>{{ mo.name }}</button>\n</sc-for>\n</div>\n<p style=\"margin: 12px 6px 0; font-size: 12px; line-height: 1.5; color: #6E6662\">{{ modeHint }}</p>\n\n<div style=\"font-size: 10px; font-weight: 600; letter-spacing: .24em; color: #8A8C94; margin: 26px 4px 10px\">CZAS ZABIEGU</div>\n<div style=\"display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; padding: 5px; border-radius: 999px; background: rgba(255,255,255,.7)\">\n<sc-for list=\"{{ emsDurations }}\" as=\"m\" hint-placeholder-count=\"3\">\n<button type=\"button\" class=\"rb-pill\" onClick=\"{{ m.pick }}\" aria-pressed=\"{{ m.pressed }}\" style=\"all: unset; box-sizing: border-box; cursor: pointer; text-align: center; padding: 11px 0; border-radius: 999px; font-size: 13px; font-weight: 600; background: {{ m.bg }}; color: {{ m.color }}\">{{ m.label }}</button>\n</sc-for>\n</div>\n<p style=\"margin: 10px 6px 0; font-size: 11.5px; line-height: 1.5; color: #8A8C94\">Zacznij od najni\u017cszego poziomu. Czas dopasuj do zalece\u0144 z instrukcji urz\u0105dzenia.</p>\n</section>\n</sc-if>\n\n<sc-for list=\"{{ emsSections }}\" as=\"s\" hint-placeholder-count=\"1\">\n<sc-if value=\"{{ s.active }}\" hint-placeholder-val=\"{{ true }}\">\n<section class=\"rb-anim\" style=\"width: 100%; margin-top: 26px; animation: rbSwap .6s cubic-bezier(.16,1,.3,1) both\">\n<div style=\"display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; margin-bottom: 16px\">\n<div style=\"height: 1px; width: 28px; background: #B07A60\"></div>\n<h2 style=\"margin: 6px 0 0; font-family: 'Cormorant Garamond', 'Times New Roman', serif; font-weight: 500; font-size: 28px; line-height: 1.1; color: #1A1615\">{{ s.title }}</h2>\n<p style=\"margin: 0; max-width: 300px; font-size: 13px; line-height: 1.55; color: #6E6662; text-wrap: balance\">{{ s.intro }}</p>\n</div>\n\n<sc-if value=\"{{ s.tracker }}\" hint-placeholder-val=\"{{ false }}\">\n<div style=\"padding: 18px; border-radius: 24px; background: #FFFFFF; box-shadow: 0 12px 34px rgba(20,22,30,.06); margin-bottom: 14px\">\n<div style=\"display: flex; justify-content: space-between; align-items: baseline\">\n<span style=\"font-size: 13px; font-weight: 600\">Twoje zabiegi</span>\n<span style=\"font-size: 12px; color: #6E6662\"><b style=\"color: #1A1615; font-weight: 600\">{{ doneCount }}</b> / 21</span>\n</div>\n<div style=\"height: 4px; border-radius: 4px; background: #ECECEF; margin: 10px 0 16px; overflow: hidden\">\n<div style=\"height: 100%; width: {{ donePct }}%; border-radius: 4px; background: linear-gradient(90deg, #1A1615, #5A5C66); transition: width .6s cubic-bezier(.16,1,.3,1)\"></div>\n</div>\n<div style=\"display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px\">\n<sc-for list=\"{{ days }}\" as=\"dy\" hint-placeholder-count=\"21\">\n<button type=\"button\" class=\"rb-tap rb-day\" onClick=\"{{ dy.toggle }}\" aria-label=\"{{ dy.label }}\" aria-pressed=\"{{ dy.pressed }}\" style=\"all: unset; box-sizing: border-box; cursor: pointer; aspect-ratio: 1; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; background: {{ dy.bg }}; color: {{ dy.color }}; border: 1px solid {{ dy.border }}; box-shadow: {{ dy.sel }}\">{{ dy.n }}</button>\n</sc-for>\n</div>\n<div style=\"display: flex; justify-content: space-between; margin-top: 12px; font-size: 10px; letter-spacing: .14em; color: #8A8C94\"><span>TYDZIE\u0143 1</span><span>TYDZIE\u0143 2</span><span>TYDZIE\u0143 3</span></div>\n<sc-if value=\"{{ selHas }}\" hint-placeholder-val=\"{{ false }}\">\n<div class=\"rb-anim\" style=\"display: flex; gap: 16px; align-items: center; margin-top: 16px; padding: 14px 16px; border-radius: 20px; background: #F4F4F6; animation: rbSwap .5s cubic-bezier(.16,1,.3,1) both\">\n<span style=\"flex: none; width: 54px; height: 74px; display: flex; align-items: center; justify-content: center; border-radius: 16px; background: #FFFFFF\"><img src=\"{{ selImg }}\" alt=\"\" style=\"display: block; height: 60px; width: auto\"></span>\n<span style=\"display: flex; flex-direction: column; gap: 4px; min-width: 0\">\n<span style=\"font-size: 10px; font-weight: 600; letter-spacing: .2em; color: #8A8C94\">{{ selHead }}</span>\n<span style=\"font-size: 15px; font-weight: 600; color: #1A1615\">Elektroda: {{ selEl }}</span>\n<span style=\"font-size: 13px; color: #6E6662\">Czas zabiegu: <b style=\"color: #1A1615\">{{ selTime }}</b></span>\n</span>\n</div>\n</sc-if>\n<sc-if value=\"{{ selEmpty }}\" hint-placeholder-val=\"{{ false }}\">\n<div class=\"rb-anim\" style=\"display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 16px; padding: 14px 16px; border-radius: 20px; background: #F4F4F6; animation: rbSwap .5s cubic-bezier(.16,1,.3,1) both\">\n<span style=\"display: flex; flex-direction: column; gap: 3px\">\n<span style=\"font-size: 10px; font-weight: 600; letter-spacing: .2em; color: #8A8C94\">{{ selHead }}</span>\n<span style=\"font-size: 13px; color: #6E6662\">Jeszcze bez zabiegu.</span>\n</span>\n<button type=\"button\" class=\"rb-pill\" onClick=\"{{ goZabieg }}\" style=\"all: unset; box-sizing: border-box; cursor: pointer; flex: none; padding: 10px 16px; border-radius: 999px; font-size: 12px; font-weight: 600; background: #1A1615; color: #FFFFFF\">Rozpocznij</button>\n</div>\n</sc-if>\n<sc-if value=\"{{ selNone }}\" hint-placeholder-val=\"{{ true }}\">\n<p style=\"margin: 14px 0 0; font-size: 12px; color: #8A8C94; text-align: center\">Kliknij dzie\u0144, \u017ceby zobaczy\u0107 szczeg\u00f3\u0142y zabiegu.</p>\n</sc-if>\n</div>\n</sc-if>\n\n<sc-for list=\"{{ s.blocks }}\" as=\"b\" hint-placeholder-count=\"1\">\n<div style=\"margin-bottom: 14px\">\n<sc-if value=\"{{ b.hasTitle }}\" hint-placeholder-val=\"{{ false }}\">\n<div style=\"font-size: 10px; font-weight: 600; letter-spacing: .24em; color: #8A8C94; margin: 6px 4px 10px\">{{ b.title }}</div>\n</sc-if>\n\n<sc-if value=\"{{ b.isList }}\" hint-placeholder-val=\"{{ true }}\">\n<div style=\"padding: 6px 18px; border-radius: 24px; background: #FFFFFF; box-shadow: 0 12px 34px rgba(20,22,30,.06)\">\n<sc-for list=\"{{ b.items }}\" as=\"it\" hint-placeholder-count=\"3\">\n<div style=\"display: flex; gap: 14px; align-items: flex-start; padding: 14px 0; border-top: {{ it.border }}\">\n<span style=\"flex: none; min-width: 34px; height: 34px; padding: 0 8px; box-sizing: border-box; border-radius: 17px; display: flex; align-items: center; justify-content: center; font-size: {{ it.badgeSize }}px; font-weight: 600; letter-spacing: .02em; background: {{ it.badgeBg }}; color: {{ it.badgeColor }}\">{{ it.badge }}</span>\n<span style=\"display: flex; flex-direction: column; gap: 3px; padding-top: 1px\">\n<span style=\"font-size: 14px; font-weight: 600; color: #1A1615\">{{ it.title }}</span>\n<span style=\"font-size: 12.5px; line-height: 1.5; color: #6E6662\">{{ it.text }}</span>\n</span>\n</div>\n</sc-for>\n</div>\n</sc-if>\n\n<sc-if value=\"{{ b.isGrid }}\" hint-placeholder-val=\"{{ false }}\">\n<div style=\"display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px\">\n<sc-for list=\"{{ b.items }}\" as=\"it\" hint-placeholder-count=\"4\">\n<div style=\"grid-column: span {{ it.span }}; display: flex; flex-direction: column; align-items: center; padding: 16px 14px 18px; border-radius: 24px; background: #FFFFFF; box-shadow: 0 12px 34px rgba(20,22,30,.06); text-align: center\">\n<div style=\"height: 150px; display: flex; align-items: center; justify-content: center\">\n<img src=\"{{ it.img }}\" alt=\"{{ it.title }}\" style=\"display: block; height: {{ it.imgH }}px; width: auto; filter: drop-shadow(0 8px 14px rgba(180,110,70,.18))\">\n</div>\n<span style=\"margin-top: 12px; font-size: 14px; font-weight: 600; color: #1A1615\">{{ it.title }}</span>\n<span style=\"margin-top: 4px; font-size: 12px; line-height: 1.45; color: #6E6662\">{{ it.text }}</span>\n</div>\n</sc-for>\n</div>\n</sc-if>\n</div>\n</sc-for>\n\n<sc-if value=\"{{ s.hasNote }}\" hint-placeholder-val=\"{{ false }}\">\n<p style=\"margin: 4px 8px 0; font-size: 11.5px; line-height: 1.5; color: #8A8C94; text-align: center\">{{ s.note }}</p>\n</sc-if>\n</section>\n</sc-if>\n</sc-for>\n\n\n<sc-if value=\"{{ emsHistTab }}\" hint-placeholder-val=\"{{ false }}\">\n<section class=\"rb-anim\" style=\"width: 100%; margin-top: 26px; animation: rbSwap .6s cubic-bezier(.16,1,.3,1) both\">\n<div style=\"display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; margin-bottom: 16px\">\n<div style=\"height: 1px; width: 28px; background: #B07A60\"></div>\n<h2 style=\"margin: 6px 0 0; font-family: 'Cormorant Garamond', 'Times New Roman', serif; font-weight: 500; font-size: 28px; line-height: 1.1; color: #1A1615\">Historia zabieg\u00f3w</h2>\n<p style=\"margin: 0; max-width: 300px; font-size: 13px; line-height: 1.55; color: #6E6662; text-wrap: balance\">Ka\u017cdy uko\u0144czony zabieg zapisuje si\u0119 tu sam \u2013 z trybem i czasem.</p>\n</div>\n<sc-if value=\"{{ histHas }}\" hint-placeholder-val=\"{{ false }}\">\n<div style=\"padding: 6px 18px; border-radius: 24px; background: #FFFFFF; box-shadow: 0 12px 34px rgba(20,22,30,.06)\">\n<sc-for list=\"{{ histItems }}\" as=\"hi\" hint-placeholder-count=\"3\">\n<div style=\"display: flex; gap: 14px; align-items: center; padding: 14px 0; border-top: {{ hi.border }}\">\n<span style=\"flex: none; min-width: 34px; height: 34px; border-radius: 17px; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 600; background: #F1F1F3; color: #1A1615\">{{ hi.num }}</span>\n<span style=\"display: flex; flex-direction: column; gap: 3px; flex: 1; min-width: 0\">\n<span style=\"font-size: 14px; font-weight: 600; color: #1A1615\">{{ hi.mode }}</span>\n<span style=\"font-size: 12px; color: #6E6662\">{{ hi.when }}</span>\n</span>\n<span style=\"flex: none; font-size: 13px; font-weight: 600; color: #1A1615\">{{ hi.time }}</span>\n</div>\n</sc-for>\n</div>\n</sc-if>\n<sc-if value=\"{{ histEmpty }}\" hint-placeholder-val=\"{{ true }}\">\n<div style=\"display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 26px 18px; border-radius: 24px; background: #FFFFFF; box-shadow: 0 12px 34px rgba(20,22,30,.06); text-align: center\">\n<span style=\"font-size: 13px; color: #6E6662\">Nie masz jeszcze zapisanych zabieg\u00f3w.</span>\n<button type=\"button\" class=\"rb-pill\" onClick=\"{{ goEmsZabieg }}\" style=\"all: unset; box-sizing: border-box; cursor: pointer; padding: 11px 20px; border-radius: 999px; font-size: 13px; font-weight: 600; background: #1A1615; color: #FFFFFF\">Rozpocznij pierwszy zabieg</button>\n</div>\n</sc-if>\n</section>\n</sc-if>\n\n</div>\n</div>\n</sc-if>\n\n\n<sc-if value=\"{{ showStartBtn }}\" hint-placeholder-val=\"{{ false }}\">\n<div style=\"position: absolute; left: 0; right: 0; bottom: 0; height: 120px; z-index: 5; pointer-events: none; background: linear-gradient(180deg, rgba(223,224,228,0), rgba(223,224,228,.95) 70%)\"></div>\n<button type=\"button\" class=\"rb-cta rb-anim\" onClick=\"{{ startSession }}\" style=\"position: absolute; right: 20px; bottom: 30px; z-index: 6; display: flex; align-items: center; gap: 12px; padding: 8px 8px 8px 22px; border: 0; border-radius: 999px; background: #1A1615; color: #FFFFFF; font-family: Montserrat, system-ui, sans-serif; font-size: 14px; font-weight: 600; cursor: pointer; box-shadow: 0 14px 34px rgba(20,22,30,.22); animation: rbPop .7s cubic-bezier(.16,1,.3,1) .5s both\">\nRozpocznij zabieg\n<span style=\"width: 40px; height: 40px; border-radius: 50%; background: #FFFFFF; display: flex; align-items: center; justify-content: center\">\n<svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"#1A1615\" aria-hidden=\"true\"><path d=\"M7 4.5v15l13-7.5z\"/></svg>\n</span>\n</button>\n</sc-if>\n\n<sc-if value=\"{{ showTimer }}\" hint-placeholder-val=\"{{ false }}\">\n<div class=\"rb-anim\" role=\"timer\" aria-live=\"off\" style=\"position: absolute; inset: 0; z-index: 10; display: flex; flex-direction: column; align-items: center; padding: 58px 28px 40px; box-sizing: border-box; background: radial-gradient(120% 75% at 50% 32%, #FFFFFF 0%, #EFEFF2 55%, #E1E2E6 100%); animation: rbOverlayIn .7s cubic-bezier(.16,1,.3,1) both\">\n<div style=\"font-size: 10px; font-weight: 600; letter-spacing: .3em; color: #8A8C94\">{{ timerHead }}</div>\n<div style=\"position: relative; width: 290px; height: 290px; margin-top: 34px\">\n<div style=\"position: absolute; inset: 22px; border-radius: 50%; background: radial-gradient(circle, #FFFFFF 0%, rgba(255,255,255,0) 70%); animation: rbPulse 4s ease-in-out infinite\"></div>\n<svg width=\"290\" height=\"290\" viewBox=\"0 0 290 290\" style=\"position: absolute; inset: 0; transform: rotate(-90deg)\" aria-hidden=\"true\">\n<circle cx=\"145\" cy=\"145\" r=\"132\" fill=\"none\" stroke=\"rgba(26,22,21,.08)\" stroke-width=\"3\"/>\n<circle class=\"rb-ring\" cx=\"145\" cy=\"145\" r=\"132\" fill=\"none\" stroke=\"#1A1615\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-dasharray=\"829.38\" stroke-dashoffset=\"{{ ringOffset }}\"/>\n</svg>\n<div style=\"position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px\">\n<span style=\"font-family: Montserrat, system-ui, sans-serif; font-size: 66px; font-weight: 300; line-height: 1; letter-spacing: -.02em; font-variant-numeric: lining-nums tabular-nums; font-feature-settings: 'lnum' 1, 'tnum' 1; color: #1A1615\">{{ timeLeft }}</span>\n<span style=\"margin-top: 12px; font-size: 11px; font-weight: 600; letter-spacing: .28em; color: #8A8C94\">{{ timerState }}</span>\n</div>\n</div>\n<div style=\"position: relative; width: 120px; height: 186px; margin-top: 24px; display: flex; justify-content: center\">\n<sc-if value=\"{{ isDarsRun }}\" hint-placeholder-val=\"{{ true }}\">\n<div class=\"rb-hover rb-glow\" style=\"position: relative; width: 30px; height: 186px; animation-play-state: {{ beatState }}\">\n<img src=\"{{ elLayer }}\" alt=\"\" style=\"position: absolute; inset: 0; width: 100%; height: 100%\">\n<img src=\"assets/dz-handle.webp\" alt=\"\" style=\"position: absolute; inset: 0; width: 100%; height: 100%\">\n</div>\n</sc-if>\n<sc-if value=\"{{ isEmsRun }}\" hint-placeholder-val=\"{{ false }}\">\n<div class=\"rb-hover rb-glow\" style=\"position: relative; width: 60px; height: 186px; animation-play-state: {{ beatState }}\">\n<img src=\"assets/masazer.webp\" alt=\"\" style=\"position: absolute; inset: 0; width: 100%; height: 100%\">\n</div>\n</sc-if>\n</div>\n<p style=\"margin: 22px 0 0; max-width: 280px; text-align: center; font-size: 13px; line-height: 1.55; color: #6E6662\">{{ timerTip }}</p>\n<div style=\"display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; margin-top: auto\">\n<button type=\"button\" class=\"rb-pill\" onClick=\"{{ togglePause }}\" style=\"all: unset; box-sizing: border-box; cursor: pointer; text-align: center; padding: 16px 0; border-radius: 999px; font-size: 14px; font-weight: 600; background: rgba(255,255,255,.85); color: #1A1615; box-shadow: 0 8px 24px rgba(20,22,30,.06)\">{{ pauseLabel }}</button>\n<button type=\"button\" class=\"rb-pill\" onClick=\"{{ endSession }}\" style=\"all: unset; box-sizing: border-box; cursor: pointer; text-align: center; padding: 16px 0; border-radius: 999px; font-size: 14px; font-weight: 600; background: #1A1615; color: #FFFFFF\">Zako\u0144cz</button>\n</div>\n</div>\n</sc-if>\n\n<sc-if value=\"{{ showDone }}\" hint-placeholder-val=\"{{ false }}\">\n<div class=\"rb-anim\" style=\"position: absolute; inset: 0; z-index: 10; display: flex; flex-direction: column; align-items: center; padding: 96px 28px 40px; box-sizing: border-box; text-align: center; background: radial-gradient(120% 75% at 50% 25%, #FFFFFF 0%, #EFEFF2 55%, #E1E2E6 100%); animation: rbOverlayIn .7s cubic-bezier(.16,1,.3,1) both\">\n<span style=\"width: 86px; height: 86px; border-radius: 50%; background: #1A1615; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 10px rgba(255,255,255,.9), 0 20px 40px rgba(20,22,30,.18)\">\n<svg width=\"38\" height=\"38\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12.5l4.5 4.5L19 7.5\" stroke-dasharray=\"60\" style=\"animation: rbCheck .8s cubic-bezier(.16,1,.3,1) .3s both\"/></svg>\n</span>\n<h2 style=\"margin: 30px 0 0; font-family: 'Cormorant Garamond', 'Times New Roman', serif; font-weight: 500; font-size: 40px; line-height: 1.05\">Zabieg<br><i>zako\u0144czony</i></h2>\n<p style=\"margin: 12px 0 0; font-size: 13px; color: #6E6662\">{{ doneSummary }}</p>\n<div style=\"width: 100%; margin-top: 30px; padding: 22px 20px; border-radius: 26px; background: #FFFFFF; box-shadow: 0 16px 40px rgba(20,22,30,.07); box-sizing: border-box\">\n<div style=\"font-size: 10px; font-weight: 600; letter-spacing: .26em; color: #8A8C94\">NAST\u0118PNY ZABIEG</div>\n<div style=\"margin-top: 10px; font-family: 'Cormorant Garamond', 'Times New Roman', serif; font-size: 34px; font-weight: 500; line-height: 1.05\">za ok. {{ breakH }} godzin</div>\n<div style=\"margin-top: 6px; font-size: 13px; color: #6E6662\">najwcze\u015bniej <b style=\"color: #1A1615\">{{ nextLabel }}</b></div>\n</div>\n<p style=\"margin: 18px 6px 0; font-size: 12.5px; line-height: 1.55; color: #6E6662\">{{ doneTip }}</p>\n<button type=\"button\" class=\"rb-cta\" onClick=\"{{ closeDone }}\" style=\"margin-top: auto; width: 100%; padding: 17px 0; border: 0; border-radius: 999px; background: #1A1615; color: #FFFFFF; font-family: Montserrat, system-ui, sans-serif; font-size: 14px; font-weight: 600; cursor: pointer; box-shadow: 0 14px 34px rgba(20,22,30,.2)\">Gotowe</button>\n</div>\n</sc-if>\n</div>\n";
+
+let UID=0;
+class DCLogic{constructor(p){this.props=p;this.state={}}setState(p){Object.assign(this.state,typeof p==='function'?p(this.state):p);schedule()}}
+const T=document.createElement('template');T.innerHTML=TPL;
+const get=(sc,path)=>path.trim().split('.').reduce((o,k)=>o==null?o:o[k],sc);
+const interp=(str,sc)=>str.replace(/\{\{([^}]+)\}\}/g,(_,e)=>{const v=get(sc,e);return v==null?'':v});
+function mark(n){n._uid=n._uid||++UID;return n._uid}
+function render(node,sc,key,out){
+  if(node.nodeType===3){out.push(document.createTextNode(interp(node.textContent,sc)));return}
+  if(node.nodeType!==1)return;
+  const tag=node.tagName.toLowerCase();
+  if(tag==='helmet'){if(!window._helm){window._helm=1;document.head.insertAdjacentHTML('beforeend',node.innerHTML)}return}
+  if(tag==='sc-if'){const v=get(sc,node.getAttribute('value').replace(/[{}]/g,''));if(v)for(const c of node.childNodes)render(c,sc,key+'/if'+mark(node),out);return}
+  if(tag==='sc-for'){const list=get(sc,node.getAttribute('list').replace(/[{}]/g,''))||[];const as=node.getAttribute('as');
+    list.forEach((it,i)=>{const s2=Object.assign(Object.create(sc),{[as]:it});for(const c of node.childNodes)render(c,s2,key+'/f'+mark(node)+':'+i,out)});return}
+  const el=document.createElementNS(node.namespaceURI,node.tagName.toLowerCase());el._k=key+'/'+mark(node);el._h={};
+  for(const a of node.attributes){const m=a.value.match(/^\{\{([^}]+)\}\}$/);
+    if(/^on/i.test(a.name)&&m){el._h[a.name.slice(2).toLowerCase()]=get(sc,m[1])}else el.setAttribute(a.name,interp(a.value,sc))}
+  const kids=[];for(const c of node.childNodes)render(c,sc,el._k,kids);kids.forEach(k=>el.appendChild(k));out.push(el)}
+function morph(par,news){const old=[...par.childNodes];
+  news.forEach((n,i)=>{const o=old[i];
+    if(!o){par.appendChild(n);return}
+    if(o.nodeType===3&&n.nodeType===3){if(o.textContent!==n.textContent)o.textContent=n.textContent;return}
+    if(o.nodeType!==1||n.nodeType!==1||o._k!==n._k){par.replaceChild(n,o);return}
+    for(const a of [...o.attributes])if(!n.hasAttribute(a.name))o.removeAttribute(a.name);
+    for(const a of n.attributes)if(o.getAttribute(a.name)!==a.value)o.setAttribute(a.name,a.value);
+    o._h=n._h;morph(o,[...n.childNodes])});
+  for(let i=news.length;i<old.length;i++)old[i].remove()}
+document.addEventListener('click',e=>{let n=e.target;while(n&&n!==document){if(n._h&&n._h.click){n._h.click(e);return}n=n.parentNode}});
+let C,q=0;function schedule(){if(q)return;q=1;requestAnimationFrame(()=>{q=0;draw()})}
+function draw(){const out=[];for(const c of T.content.childNodes)render(c,C.renderVals(),'',out);morph(document.getElementById('app'),out)}
+
+const IMG = {
+  dars: 'assets/darsonval-grzybek.webp',
+  ems: 'assets/masazer.webp',
+  grzybek: 'assets/el-grzybek.webp',
+  lezka: 'assets/el-lezka.webp',
+  punktowa: 'assets/el-punktowa.webp',
+  grzebien: 'assets/el-grzebien.webp'
+};
+const LAYER = {
+  grzybek: 'assets/dz-grzybek.webp',
+  lezka: 'assets/dz-lezka.webp',
+  punktowa: 'assets/dz-punktowa.webp',
+  grzebien: 'assets/dz-grzebien.webp'
+};
+const ELS = [
+  { id: 'grzybek', name: 'Grzybek', img: IMG.grzybek, h: 66, hint: 'Grzybek – większe powierzchnie: policzki, czoło, dekolt i ciało.', tip: 'Prowadź grzybek powoli po policzkach i czole, nie zatrzymując go w jednym miejscu.' },
+  { id: 'lezka', name: 'Łezka', img: IMG.lezka, h: 66, hint: 'Łezka – mniejsze i trudno dostępne miejsca, np. okolice nosa.', tip: 'Prowadź łezkę spokojnie wokół skrzydełek nosa i w mniejszych zagłębieniach.' },
+  { id: 'punktowa', name: 'Punktowa', img: IMG.punktowa, h: 48, hint: 'Punktowa – precyzyjna pielęgnacja niewielkich obszarów.', tip: 'Elektrodą punktową pracuj precyzyjnie, tylko na wybranych, niewielkich obszarach.' },
+  { id: 'grzebien', name: 'Grzebień', img: IMG.grzebien, h: 66, hint: 'Grzebień – skóra głowy, prowadzony między pasmami włosów.', tip: 'Prowadź grzebień powoli między pasmami włosów, od czoła w stronę karku.' }
+];
+const PREP = [
+  ['Oczyść i osusz skórę', 'Zrób demakijaż – skóra w miejscu zabiegu musi być czysta i całkiem sucha.'],
+  ['Załóż elektrodę', 'Wsuń wybraną szklaną elektrodę w rękojeść zgodnie z instrukcją.'],
+  ['Ustaw niską intensywność', 'Zacznij od minimum na pokrętle i zwiększaj stopniowo, do komfortu.'],
+  ['Sprawdź przeciwwskazania', 'Ciąża, wszczepione urządzenia elektroniczne, choroby przewlekłe – najpierw konsultacja z lekarzem.']
+];
+const MODES = [
+  { id: 'clean', name: 'CLEAN', title: 'Clean', hint: 'CLEAN – jony i delikatne ciepło. Dodatkowy krok po demakijażu.', tip: 'Prowadź ciepłą głowicę powoli po oczyszczonej skórze twarzy.' },
+  { id: 'moist', name: 'MOISTURIZING', title: 'Moisturizing', hint: 'MOISTURIZING – jony i ciepło podczas nakładania kosmetyku. Jaki preparat – sprawdź w instrukcji.', tip: 'Nałóż kosmetyk i masuj twarz, prowadząc głowicę powoli.' },
+  { id: 'ems', name: 'EMS LIFTING', title: 'EMS Lifting', hint: 'EMS LIFTING – impulsy elektryczne, 3 poziomy. Zacznij od najłagodniejszego (LEVEL).', tip: 'Prowadź głowicę powoli. Gdy impulsy są za mocne, zmniejsz poziom przyciskiem LEVEL.' },
+  { id: 'cool', name: 'COOL', title: 'Cool', hint: 'COOL – chłodzona głowica na zakończenie pielęgnacji.', tip: 'Prowadź chłodną głowicę po twarzy – to świeży finał pielęgnacji.' },
+  { id: 'col', name: 'COL SYNTHESIS', title: 'Col Synthesis', hint: 'COL SYNTHESIS – program dostępny w menu. Opis znajdziesz w instrukcji.', tip: 'Pracuj zgodnie z opisem programu COL SYNTHESIS w instrukcji.' }
+];
+const EMS_PREP = [
+  ['Zrób demakijaż', 'Skóra twarzy powinna być oczyszczona przed zabiegiem.'],
+  ['Przygotuj kosmetyk lub żel', 'Sprawdź w instrukcji, czy wybrany tryb go wymaga.'],
+  ['Wybierz tryb przyciskiem MODE', 'Wybrany program zobaczysz na wyświetlaczu.'],
+  ['Ustaw najniższy poziom', 'Przyciskiem LEVEL – i zwiększaj stopniowo, do komfortu.']
+];
+const pad = (n) => String(n).padStart(2, '0');
+const hhmm = (d) => pad(d.getHours()) + ':' + pad(d.getMinutes());
+function dayWord(d, now) {
+  const a = new Date(now); a.setHours(0, 0, 0, 0);
+  const b = new Date(d); b.setHours(0, 0, 0, 0);
+  const diff = Math.round((b - a) / 864e5);
+  if (diff === 0) return 'dziś o ' + hhmm(d);
+  if (diff === 1) return 'jutro o ' + hhmm(d);
+  return pad(d.getDate()) + '.' + pad(d.getMonth() + 1) + ' o ' + hhmm(d);
+}
+const steps = (arr) => arr.map((x, i) => ({ badge: String(i + 1), title: x[0], text: x[1] }));
+const DEVICES = {
+  dars: {
+    name: 'Darsonval', sub: 'PRO SERIES', img: IMG.dars, maskClass: 'rb-m-dars', h: 266,
+    alt: 'Darsonval Riborn Pro Series z elektrodą grzybkową',
+    lead: 'Prądy wysokiej częstotliwości i cztery szklane elektrody – pielęgnacja twarzy, ciała i skóry głowy w domu.',
+    stats: [['30 W', 'moc'], ['4', 'elektrody'], ['21 dni', 'rytuał']],
+    sections: [
+      { id: 'start', label: 'Start', dropForDars: true, img: IMG.dars, title: 'Pierwsza sesja', intro: 'Trzy spokojne kroki na dobry początek.',
+        blocks: [
+          { items: steps([
+            ['Przygotuj skórę', 'Oczyść i dokładnie osusz obszar, który chcesz pielęgnować.'],
+            ['Dobierz elektrodę', 'Załóż ją zgodnie z instrukcją i ustaw pokrętłem niską intensywność.'],
+            ['Wykonaj zabieg', 'Prowadź elektrodę po skórze, a po sesji wyczyść ją i odłóż zestaw.']]) },
+          { title: 'CO POCZUJESZ', items: [
+            { badge: '~', title: 'Mrowienie i ciepło', text: 'Intensywność dopasujesz pokrętłem do własnego komfortu.' },
+            { badge: '✦', title: 'Poświata i iskrzenie', text: 'To naturalne działanie szklanej elektrody – możesz też poczuć zapach ozonu.' }] }
+        ], note: 'Czas sesji i sposób prowadzenia elektrody sprawdzisz w instrukcji.' },
+      { id: 'el', label: 'Elektrody', img: IMG.grzybek, title: 'Cztery elektrody', intro: 'Dopasuj szklaną końcówkę do obszaru pielęgnacji.',
+        blocks: [{ grid: true, items: [
+          { img: IMG.grzybek, imgH: 140, title: 'Grzybek', text: 'Większe powierzchnie: policzki, czoło, dekolt i ciało.' },
+          { img: IMG.lezka, imgH: 140, title: 'Łezka', text: 'Mniejsze i trudno dostępne miejsca, np. okolice nosa.' },
+          { img: IMG.punktowa, imgH: 118, title: 'Punktowa', text: 'Precyzyjna pielęgnacja niewielkich obszarów.' },
+          { img: IMG.grzebien, imgH: 140, title: 'Grzebień', text: 'Skóra głowy – prowadzisz go między pasmami włosów.' }] }] },
+      { id: 'ritual', label: 'Rytuał', glyph: '21', title: 'Rytuał 21 dni', intro: 'Każdy ukończony zabieg zapisuje się tu sam. Kliknij dzień, żeby zobaczyć szczegóły.', tracker: true,
+        blocks: [{ title: 'PLANER W ZESTAWIE', items: [
+          { badge: '✓', title: 'Gotowy plan na 21 dni', text: 'Krok po kroku budujesz własną, regularną rutynę.' },
+          { badge: '✎', title: 'Miejsce na obserwacje', text: 'Zapisuj ustawienia i to, jak przebiega pielęgnacja.' }] }] },
+      { id: 'safe', label: 'Informacje', glyph: 'i', title: 'Bezpieczeństwo', intro: 'Przed pierwszą sesją przeczytaj przeciwwskazania w instrukcji.',
+        blocks: [{ items: [
+          { badge: '!', title: 'Skonsultuj z lekarzem', text: 'W ciąży, przy wszczepionych urządzeniach elektronicznych, chorobach przewlekłych lub innych wątpliwościach.' },
+          { badge: '○', title: 'Czysta i sucha skóra', text: 'Przygotuj obszar zabiegu przed każdą sesją.' },
+          { badge: '↑', title: 'Zaczynaj od niskiej mocy', text: 'Intensywność zwiększaj stopniowo pokrętłem na rękojeści.' },
+          { badge: '✓', title: 'Dbaj o elektrody', text: 'Czyść je po każdym zabiegu, zgodnie z instrukcją.' }] }] },
+      { id: 'box', label: 'Zestaw', glyph: '✓', title: 'W zestawie', intro: 'Wszystko, co znajdziesz w magnetycznym pudełku premium.',
+        blocks: [
+          { grid: true, items: [
+            { img: 'assets/darsonval.webp', imgH: 146, span: 2, title: 'Darsonval Pro Series', text: 'Rękojeść z płynną regulacją intensywności · 30\u00a0W · 230\u00a0V' },
+            { img: IMG.grzybek, imgH: 130, title: 'Elektroda grzybkowa', text: '1 szt.' },
+            { img: IMG.lezka, imgH: 130, title: 'Elektroda łezkowa', text: '1 szt.' },
+            { img: IMG.punktowa, imgH: 110, title: 'Elektroda punktowa', text: '1 szt.' },
+            { img: IMG.grzebien, imgH: 130, title: 'Elektroda grzebieniowa', text: '1 szt.' }] },
+          { title: 'ORAZ', items: [
+            { badge: '21', title: 'Planer pielęgnacji', text: 'E-book z planem na 21 dni.' },
+            { badge: '▢', title: 'Pudełko premium', text: 'Zamykane na magnes – do przechowywania zestawu.' },
+            { badge: '✓', title: 'Instrukcja i gwarancja', text: 'Instrukcja w języku polskim i karta gwarancyjna.' }] }
+        ] }
+    ]
+  },
+  ems: {
+    name: 'Masażer EMS', sub: '7 W 1 · TWARZ', img: IMG.ems, maskClass: 'rb-m-ems', h: 250,
+    alt: 'Masażer do twarzy EMS 7w1 Riborn',
+    lead: 'Ciepło, chłód, jony, impulsy EMS i światło LED w jednej głowicy – bez kabla.',
+    stats: [['5', 'trybów'], ['3', 'poziomy EMS'], ['1000', 'mAh']],
+    sections: [
+      { id: 'start', label: 'Start', img: IMG.ems, title: 'Pierwsza sesja', intro: 'Trzy kroki, od których warto zacząć.',
+        blocks: [
+          { items: steps([
+            ['Przygotuj skórę', 'Zrób demakijaż i sprawdź w instrukcji, czy wybrany tryb wymaga kosmetyku lub żelu.'],
+            ['Wybierz jeden tryb', 'Zacznij od najniższego poziomu. Czas sesji dobierz według instrukcji.'],
+            ['Wyczyść i odłóż', 'Po sesji wyczyść głowicę i odstaw masażer na stojak.']]) },
+          { title: 'PRZYCISKI', items: [
+            { badge: 'MODE', title: 'Zmiana trybu', text: 'Przełączasz programy widoczne na ekranie.' },
+            { badge: 'LEVEL', title: 'Intensywność', text: 'Dobierasz poziom do swojego komfortu.' },
+            { badge: 'LED', title: 'Światło', text: 'Włączasz czerwone lub niebieskie światło.' }] }
+        ] },
+      { id: 'modes', label: 'Tryby', glyph: '5', title: 'Pięć trybów', intro: 'Wybrany program decyduje, jak pracuje głowica.',
+        blocks: [{ items: [
+          { badge: '01', title: 'CLEAN', text: 'Jony i delikatne ciepło – dodatkowy krok po demakijażu.' },
+          { badge: '02', title: 'MOISTURIZING', text: 'Jony i ciepło podczas nakładania kosmetyku – masaż przy aplikacji.' },
+          { badge: '03', title: 'EMS LIFTING', text: 'Impulsy elektryczne, 3 poziomy. Zacznij od najłagodniejszego.' },
+          { badge: '04', title: 'COOL', text: 'Chłodzona głowica – świeży finał pielęgnacji.' },
+          { badge: '05', title: 'COL SYNTHESIS', text: 'Program dostępny w menu – opis znajdziesz w instrukcji.' }] }] },
+      { id: 'led', label: 'Światło', glyph: '●', glyphBg: 'linear-gradient(135deg, #F3D4D6 0%, #FFFFFF 50%, #D3DCF8 100%)', title: 'Światło i ekran', intro: 'Pierścień LED wokół głowicy i czytelny wyświetlacz.',
+        blocks: [{ items: [
+          { badge: '●', badgeBg: '#FBE7E8', badgeColor: '#D9535E', title: 'Czerwone światło', text: 'Włączasz je osobnym przyciskiem LED.' },
+          { badge: '●', badgeBg: '#E6ECFC', badgeColor: '#4C6EF0', title: 'Niebieskie światło', text: 'Drugi kolor tego samego pierścienia – w ramach ustawień programu.' },
+          { badge: 'LCD', title: 'Wyświetlacz', text: 'Pokazuje wybrany tryb, poziom intensywności i czas.' }] }] },
+      { id: 'power', label: 'Ładowanie', glyph: 'C', title: 'Ładowanie', intro: 'Wbudowany akumulator – pielęgnacja bez przewodu.',
+        blocks: [{ items: [
+          { badge: '⚡', title: 'Akumulator 1000 mAh', text: 'Korzystasz z masażera bez kabla.' },
+          { badge: 'C', title: 'Ładowanie USB-C', text: 'Kabel w zestawie, pełne ładowanie trwa ok. 2,5 h.' },
+          { badge: '▮', title: 'Stojak', text: 'Odstaw masażer pionowo przy lustrze – będzie pod ręką.' }] }] },
+      { id: 'box', label: 'Zestaw', glyph: '✓', title: 'W zestawie', intro: 'Wszystko, co dostajesz razem z masażerem.',
+        blocks: [
+          { grid: true, items: [
+            { img: 'assets/masazer.webp', imgH: 146, span: 2, title: 'Masażer RIBORN 7w1', text: 'Model RB-17 · akumulator 1000\u00a0mAh' }] },
+          { title: 'ORAZ', items: [
+            { badge: 'C', title: 'Kabel USB-C', text: 'Do ładowania akumulatora.' },
+            { badge: '▮', title: 'Stojak', text: 'Do przechowywania w pionie.' },
+            { badge: '✓', title: 'Instrukcja i e-book', text: 'Instrukcja PL i przewodnik „Pielęgnacja w domu jak w gabinecie”.' }] },
+          { title: 'DANE', items: [
+            { badge: '↔', title: '18 × 6,5 × 7,5 cm', text: 'Wymiary urządzenia.' },
+            { badge: 'g', title: '145 g', text: 'ABS i stal nierdzewna.' }] }
+        ] }
+    ]
+  }
+};
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { phase: 'splash', view: 'home', tab: 'start', done: {}, dtab: 'zabieg', selDay: null, el: 'grzybek', minutes: null, run: { status: 'idle' }, last: null, now: Date.now(), emsTab: 'zabieg', mode: 'clean', emsMinutes: null, hist: [], lastEms: null };
+  }
+  reduced() {
+    return typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  }
+  startIntro() {
+    clearTimeout(this.timer); clearTimeout(this.timer2);
+    if (this.reduced()) { this.setState({ phase: 'home', view: 'home' }); return; }
+    this.setState({ phase: 'splash', view: 'home' });
+    const ms = Math.max(0, (this.props.introSeconds ?? 3.2) * 1000);
+    this.timer = setTimeout(() => this.setState({ phase: 'leaving' }), Math.max(0, ms - 700));
+    this.timer2 = setTimeout(() => this.setState({ phase: 'home' }), ms);
+  }
+  componentDidMount() { this.startIntro(); }
+  componentWillUnmount() { clearTimeout(this.timer); clearTimeout(this.timer2); clearInterval(this.tick); }
+  speed() { return 1; }
+  startSession() {
+    const device = this.state.view === 'ems' ? 'ems' : 'dars';
+    const minutes = device === 'ems' ? (this.state.emsMinutes || 10) : (this.state.minutes || this.props.sessionMinutes || 15);
+    const dur = minutes * 60000 / this.speed();
+    const now = Date.now();
+    this.setState({ run: { status: 'running', endAt: now + dur, dur, minutes, device }, now });
+    clearInterval(this.tick);
+    this.tick = setInterval(() => {
+      const r = this.state.run; const t = Date.now();
+      if (r.status === 'running' && t >= r.endAt) this.finishSession(); else this.setState({ now: t });
+    }, 250);
+  }
+  togglePause() {
+    const r = this.state.run; const now = Date.now();
+    if (r.status === 'running') this.setState({ run: { ...r, status: 'paused', left: r.endAt - now }, now });
+    else if (r.status === 'paused') this.setState({ run: { ...r, status: 'running', endAt: now + r.left }, now });
+  }
+  finishSession() {
+    clearInterval(this.tick);
+    const done = { ...this.state.done };
+    let marked = null;
+    const now = Date.now();
+    const r = this.state.run;
+    const elapsed = r.status === 'paused' ? r.dur - r.left : r.dur - Math.max(0, r.endAt - now);
+    const secs = Math.max(1, Math.round(elapsed * this.speed() / 1000));
+    if (r.device === 'ems') {
+      const hist = [{ mode: this.state.mode, secs, at: now }].concat(this.state.hist);
+      this.setState({ run: { ...r, status: 'done', secs }, lastEms: now, now, hist });
+      return;
+    }
+    for (let n = 1; n <= 21; n++) { if (!done[n]) { done[n] = { el: this.state.el, secs, at: now }; marked = n; break; } }
+    this.setState({ run: { ...this.state.run, status: 'done', marked, secs }, last: now, now, done, selDay: marked });
+  }
+  buildDevice(id) {
+    const d = DEVICES[id];
+    const tab = this.state.tab;
+    return {
+      ...d,
+      stats: d.stats.map((s, i) => ({ value: s[0], label: s[1], border: i ? '1px solid rgba(26,22,21,.08)' : '0' })),
+      highlights: d.sections.map((s) => {
+        const on = s.id === tab;
+        return {
+          label: s.label, pressed: on ? 'true' : 'false',
+          pick: () => this.setState({ tab: s.id }),
+          ring: on ? 'linear-gradient(135deg, #1A1615, #6B6E78)' : 'rgba(26,22,21,.12)',
+          ringPad: on ? 2 : 1,
+          bg: s.glyphBg || '#FFFFFF',
+          hasImg: !!s.img, img: s.img || '',
+          hasGlyph: !s.img, glyph: s.glyph || '',
+          glyphSize: (s.glyph || '').length > 1 ? 22 : 24,
+          glyphColor: s.id === 'led' ? '#6B6E78' : '#1A1615',
+          weight: on ? 600 : 400
+        };
+      }),
+      sections: d.sections.map((s) => ({
+        title: s.title, intro: s.intro, active: s.id === tab, tracker: !!s.tracker,
+        hasNote: !!s.note, note: s.note || '',
+        blocks: s.blocks.map((b) => ({
+          hasTitle: !!b.title, title: b.title || '', isList: !b.grid, isGrid: !!b.grid,
+          items: b.items.map((it, i) => ({
+            ...it, img: it.img || '', imgH: it.imgH || 0, span: it.span || 1,
+            border: i ? '1px solid rgba(26,22,21,.07)' : '0',
+            badgeBg: it.badgeBg || '#F1F1F3', badgeColor: it.badgeColor || '#1A1615',
+            badgeSize: (it.badge || '').length > 3 ? 9 : ((it.badge || '').length > 2 ? 10 : 13)
+          }))
+        }))
+      }))
+    };
+  }
+  renderVals() {
+    const { phase, view, done } = this.state;
+    const devices = [
+      { id: 'dars', name: 'Darsonval', sub: 'Pro Series', img: IMG.dars, alt: DEVICES.dars.alt, maskClass: 'rb-m-dars', h: 332, delay: '0s', enter: '.35s' },
+      { id: 'ems', name: 'Masażer EMS', sub: '7 w 1 · twarz', img: IMG.ems, alt: DEVICES.ems.alt, maskClass: 'rb-m-ems', h: 288, delay: '-4s', enter: '.5s' }
+    ].map((d) => ({
+      ...d,
+      label: d.name + ' ' + d.sub + ' – otwórz stronę urządzenia',
+      pick: () => this.setState({ view: d.id, tab: 'start', dtab: 'zabieg', emsTab: 'zabieg' })
+    }));
+    const doneCount = Object.keys(done).filter((k) => done[k]).length;
+    const days = Array.from({ length: 21 }, (_, i) => {
+      const n = i + 1, on = !!done[n];
+      return {
+        n, pressed: on ? 'true' : 'false', label: 'Dzień ' + n + (on ? ' – zrobione' : ''),
+        bg: on ? '#1A1615' : '#FFFFFF', color: on ? '#FFFFFF' : '#1A1615',
+        border: on ? '#1A1615' : 'rgba(26,22,21,.14)',
+        sel: this.state.selDay === n ? '0 0 0 3px #F1F1F3, 0 0 0 4.5px #1A1615' : 'none',
+        toggle: () => this.setState({ selDay: this.state.selDay === n ? null : n })
+      };
+    });
+    const showDevice = phase !== 'splash' && view === 'ems';
+    const showDars = phase !== 'splash' && view === 'dars';
+    const st = this.state;
+    const now = st.now;
+    const breakH = this.props.breakHours || 10;
+    const minutes = st.minutes || this.props.sessionMinutes || 15;
+    const darsTabs = [{ id: 'zabieg', label: 'Zabieg' }].concat(DEVICES.dars.sections.filter((x) => !x.dropForDars).map((x) => ({ id: x.id, label: x.id === 'el' ? 'Elektrody' : x.label })));
+    const dtabs = darsTabs.map((t) => {
+      const on = t.id === st.dtab;
+      return { label: t.label, pressed: on ? 'true' : 'false', pick: () => this.setState({ dtab: t.id }),
+        bg: on ? '#1A1615' : 'rgba(255,255,255,.75)', color: on ? '#FFFFFF' : '#1A1615', shadow: on ? '0 10px 24px rgba(20,22,30,.18)' : '0 6px 16px rgba(20,22,30,.04)' };
+    });
+    const darsBuilt = this.buildDevice('dars');
+    const darsSections = darsBuilt.sections.filter((x, i) => !DEVICES.dars.sections[i].dropForDars)
+      .map((x, i) => ({ ...x, active: DEVICES.dars.sections.filter((y) => !y.dropForDars)[i].id === st.dtab }));
+    const prep = PREP.map((p, i) => ({ n: i + 1, title: p[0], text: p[1], border: i ? '1px solid rgba(26,22,21,.07)' : '0' }));
+    const elCur = ELS.find((e) => e.id === st.el) || ELS[0];
+    const sd = st.selDay ? st.done[st.selDay] : null;
+    const sdEl = sd && typeof sd === 'object' ? (ELS.find((e) => e.id === sd.el) || ELS[0]) : null;
+    const elChoices = ELS.map((e) => ({ ...e, pressed: e.id === st.el ? 'true' : 'false', ring: e.id === st.el ? '#1A1615' : 'transparent', weight: e.id === st.el ? 600 : 500, pick: () => this.setState({ el: e.id }) }));
+    const durations = [5, 10, 15].map((m) => ({ label: m + ' min', pressed: m === minutes ? 'true' : 'false', bg: m === minutes ? '#1A1615' : 'transparent', color: m === minutes ? '#FFFFFF' : '#1A1615', pick: () => this.setState({ minutes: m }) }));
+    const fmtDur = (x) => { const m = Math.floor(x / 60), r = x % 60; return m ? (m + ' min' + (r ? ' ' + r + ' s' : '')) : r + ' s'; };
+    const run = st.run;
+    const leftMs = run.status === 'running' ? Math.max(0, run.endAt - now) : (run.status === 'paused' ? run.left : 0);
+    const leftReal = Math.ceil(leftMs * this.speed() / 1000);
+    const progress = run.dur ? 1 - leftMs / run.dur : 0;
+    const nextD = st.last ? new Date(st.last + breakH * 3600e3) : null;
+    const nextEms = st.lastEms ? new Date(st.lastEms + breakH * 3600e3) : null;
+    const isEmsRun = run.device === 'ems';
+    const next = isEmsRun ? nextEms : nextD;
+    const showEmsPage = phase !== 'splash' && view === 'ems';
+    const pill = (on) => ({ bg: on ? '#1A1615' : 'rgba(255,255,255,.75)', color: on ? '#FFFFFF' : '#1A1615', shadow: on ? '0 10px 24px rgba(20,22,30,.18)' : '0 6px 16px rgba(20,22,30,.04)' });
+    const emsTabDefs = [{ id: 'zabieg', label: 'Zabieg' }, { id: 'modes', label: 'Tryby' }, { id: 'led', label: 'Światło' }, { id: 'power', label: 'Ładowanie' }, { id: 'hist', label: 'Historia' }, { id: 'box', label: 'Zestaw' }];
+    const emsTabs = emsTabDefs.map((t) => ({ label: t.label, pressed: t.id === st.emsTab ? 'true' : 'false', pick: () => this.setState({ emsTab: t.id }), ...pill(t.id === st.emsTab) }));
+    const emsBuilt = this.buildDevice('ems');
+    const emsSections = emsBuilt.sections.map((x, i) => ({ ...x, id: DEVICES.ems.sections[i].id })).filter((x) => x.id !== 'start').map((x) => ({ ...x, active: x.id === st.emsTab }));
+    const emsPrep = EMS_PREP.map((p, i) => ({ n: i + 1, title: p[0], text: p[1], border: i ? '1px solid rgba(26,22,21,.07)' : '0' }));
+    const modeCur = MODES.find((m) => m.id === st.mode) || MODES[0];
+    const modeChoices = MODES.map((m, i) => { const on = m.id === st.mode; return { name: m.name, num: '0' + (i + 1), pressed: on ? 'true' : 'false', bg: on ? '#1A1615' : '#FFFFFF', color: on ? '#FFFFFF' : '#1A1615', numBg: on ? 'rgba(255,255,255,.16)' : '#F1F1F3', numColor: on ? '#FFFFFF' : '#1A1615', pick: () => this.setState({ mode: m.id }) }; });
+    const emsMin = st.emsMinutes || 10;
+    const emsDurations = [5, 10, 15].map((m) => ({ label: m + ' min', pressed: m === emsMin ? 'true' : 'false', bg: m === emsMin ? '#1A1615' : 'transparent', color: m === emsMin ? '#FFFFFF' : '#1A1615', pick: () => this.setState({ emsMinutes: m }) }));
+    const histItems = st.hist.map((h, i) => { const m = MODES.find((x) => x.id === h.mode) || MODES[0]; return { num: String(st.hist.length - i), mode: m.name, when: dayWord(new Date(h.at), now), time: fmtDur(h.secs), border: i ? '1px solid rgba(26,22,21,.07)' : '0' }; });
+    return {
+      showSplash: phase !== 'home',
+      showHome: phase !== 'splash' && view === 'home',
+      showEmsPage, emsTabs, emsSections, emsPrep, modeChoices, emsDurations, histItems,
+      emsZabiegTab: st.emsTab === 'zabieg', emsHistTab: st.emsTab === 'hist',
+      histHas: st.hist.length > 0, histEmpty: st.hist.length === 0,
+      modeHint: modeCur.hint,
+      goEmsZabieg: () => this.setState({ emsTab: 'zabieg' }),
+      hasLastEms: !!st.lastEms,
+      lastLabelEms: st.lastEms ? 'Ostatni zabieg: ' + dayWord(new Date(st.lastEms), now) : '',
+      nextShortEms: nextEms ? (nextEms.getTime() > now ? 'Kolejny zabieg ' + dayWord(nextEms, now) : 'Możesz wykonać kolejny zabieg') : '',
+      isEmsRun, isDarsRun: !isEmsRun,
+      timerHead: 'ZABIEG · ' + (isEmsRun ? modeCur.name : elCur.name.toUpperCase()),
+      doneTip: isEmsRun ? 'Wyczyść głowicę zgodnie z instrukcją i odstaw masażer na stojak.' : 'Wyczyść elektrodę zgodnie z instrukcją i odłóż zestaw do pudełka.',
+      showDars, dtabs, darsSections, prep, elChoices, durations,
+      zabiegTab: st.dtab === 'zabieg',
+      selHas: !!sdEl, selEmpty: !!st.selDay && !sdEl, selNone: !st.selDay,
+      selHead: st.selDay ? ('DZIEŃ ' + st.selDay + (sdEl ? ' · ' + dayWord(new Date(sd.at), now).toUpperCase() : '')) : '',
+      selEl: sdEl ? sdEl.name : '', selImg: sdEl ? sdEl.img : '', selTime: sd && sd.secs ? fmtDur(sd.secs) : '',
+      goZabieg: () => this.setState({ dtab: 'zabieg', selDay: null }),
+      elHint: elCur.hint, elUpper: elCur.name.toUpperCase(), elLayer: LAYER[elCur.id], timerTip: isEmsRun ? modeCur.tip : elCur.tip,
+      showStartBtn: ((showDars && st.dtab === 'zabieg') || (showEmsPage && st.emsTab === 'zabieg')) && run.status === 'idle',
+      showTimer: (showDars || showEmsPage) && (run.status === 'running' || run.status === 'paused'),
+      showDone: (showDars || showEmsPage) && run.status === 'done',
+      timeLeft: pad(Math.floor(leftReal / 60)) + ':' + pad(leftReal % 60),
+      timerState: run.status === 'paused' ? 'PAUZA' : 'POZOSTAŁO',
+      pauseLabel: run.status === 'paused' ? 'Wznów' : 'Pauza',
+      beatState: run.status === 'paused' ? 'paused' : 'running',
+      ringOffset: (829.38 * progress).toFixed(1),
+      breakH, nextLabel: next ? dayWord(next, now) : '',
+      hasLast: !!st.last,
+      lastLabel: st.last ? 'Ostatni zabieg: ' + dayWord(new Date(st.last), now) : '',
+      nextShort: nextD ? (nextD.getTime() > now ? 'Kolejny zabieg ' + dayWord(nextD, now) : 'Możesz wykonać kolejny zabieg') : '',
+      doneSummary: isEmsRun ? (fmtDur(run.secs || 0) + ' · tryb ' + modeCur.name + ' · zapisano w historii') : (fmtDur(run.secs || 0) + ' · elektroda ' + elCur.name.toLowerCase() + (run.marked ? ' · dzień ' + run.marked + ' z 21 odhaczony' : '')),
+      startSession: () => this.startSession(),
+      togglePause: () => this.togglePause(),
+      endSession: () => this.finishSession(),
+      closeDone: () => this.setState({ run: { status: 'idle' } }),
+      splashOut: phase === 'leaving' ? 'rbSplashOut .7s cubic-bezier(.4,0,.2,1) both' : 'none',
+      devices,
+      dev: showDevice ? this.buildDevice(view) : this.buildDevice('dars'),
+      days, doneCount, donePct: Math.round(doneCount / 21 * 100),
+      goHome: () => this.setState({ view: 'home' }),
+      replay: () => this.startIntro()
+    };
+  }
+}
+
+const SAVE_KEY='riborn-app-v1', KEEP=['done','last','lastEms','hist','el','minutes','emsMinutes','mode'];
+C=new Component({introSeconds:3.2,sessionMinutes:15,breakHours:10});
+try{const saved=JSON.parse(localStorage.getItem(SAVE_KEY)||'{}');KEEP.forEach(k=>{if(k in saved)C.state[k]=saved[k]})}catch(e){}
+const _set=C.setState.bind(C);
+C.setState=function(p){_set(p);try{const o={};KEEP.forEach(k=>o[k]=C.state[k]);localStorage.setItem(SAVE_KEY,JSON.stringify(o))}catch(e){}};
+draw();C.componentDidMount&&C.componentDidMount();
+</script>
+</body>
+</html>
